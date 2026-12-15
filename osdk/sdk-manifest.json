@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-441-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4412",
+  "ontologySha256": "184d5da42e958cc547127564c9f5b318e937cf5e892868d6880e2d52ea01378b",
+  "ontologyMetadataSha256": "2a62b929cc8d0eb55b8144fdc6754c0e19b379c25dc21ed220309a243aaff44b",
+  "sdkTreeSha256": "dab59a92d8aafeaabb302443fb112ffbc5978d13fb2e1179ff1e9dc5ebf74079",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "67e9553de35ae6ddac2893e04c52f906eff74cf6478c3c1e9b48fa1343ebd1c6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ee945c8ff07851f2130a9db17fdd6f4111f641dd9892378ff03ad2d8606ef1bb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "eb9b38f58a9cdd2a9a750a754b15b246c666715a28bf2a8e54fb0e5bf393b64d"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorGate.ts",
+      "sha256": "02bb5f6acd82a5ef676e8dcb3866887d44f9cf838e0f9ec70dad453c7613cde8"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateDeliveryRoute.ts",
+      "sha256": "3a4bc6ba1d62de5bd5d9eeba9d659766900737ec0c5720453a5caa4a461dcd15"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchRobotOnRoute.ts",
+      "sha256": "53c13d036ab2cdacc367d8cb098d26079e66f5be1db1bf3fb9420467db9f8b79"
+    },
+    {
+      "path": "sdk/ontology/actions/recordDeliveryOutcome.ts",
+      "sha256": "6650d59d8be1d18c4430b55687df340d9d426f7fb73be7fa3e7da19c35899071"
+    },
+    {
+      "path": "sdk/ontology/actions/sortMailItemByRoute.ts",
+      "sha256": "9224b7985d078a1a4072cc10e63f4de5f028582a2efc08f05450a76a198da372"
+    },
+    {
+      "path": "sdk/ontology/actions/submitProposalToGovernor.ts",
+      "sha256": "44b7998720b4c59825859c89f0beb1cf5c24d4464f9e75e64c40c398963542e7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "be470e0e0c2244ad53094acd54e620959b25cc094783a92faaaa26e22e7786f0"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "77514aca942669e42c63a3a9e5a1ee356f410acfc0880a535f39221586cc6e66"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryRecord.ts",
+      "sha256": "e5ae5efb10a69e10e26788c220fcd73fe92efbd4d00319cef0205882858a2929"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryRoute.ts",
+      "sha256": "fe9f00ca6b73c866b38e9f94f64b40055dd1b379aeba2d696813ff366ae8b283"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorGate.ts",
+      "sha256": "bd8df5c2c0fea5f403f21583f6904786cd040c17a1fb67ee718a0b4ce585a182"
+    },
+    {
+      "path": "sdk/ontology/objects/MailActorProposal.ts",
+      "sha256": "a359bd00b4c0dd5f9a6c5eb1a5bf76e5b5999681d7558a70b6ecb96cdd00535f"
+    },
+    {
+      "path": "sdk/ontology/objects/MailItem.ts",
+      "sha256": "a42ba61652c7f7aa1986d3af2307df1dc38418052dd2bf985b6c22f09c1b2a7c"
+    },
+    {
+      "path": "sdk/ontology/objects/SortingRobot.ts",
+      "sha256": "73b0107794ee3e324ac96b66f757a8ffb98c47ed25d1f6b3f9043d09defe84bb"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

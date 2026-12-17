@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-4412" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-441-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.mailsortingdeliverypractice" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco4412" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco4412" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Mail Sorting & Delivery Practice Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for an independent mail sorting and local-delivery practice where a robotics actor proposes routing actions under a Mail Services Governor gate." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/mail-sorting-delivery-practice-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-4412 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-4412: cloud-itonami-isco-4412" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco4412ToRepositoryAnchor",
+    "fromObject": "Isco4412SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco4412ToCanonicalParent",
+    "fromObject": "Isco4412SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-4412-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "MailItem": "entityId",
-  "DeliveryRoute": "entityId",
-  "SortingRobot": "entityId",
-  "GovernorGate": "entityId",
-  "DeliveryRecord": "entityId",
-  "MailActorProposal": "entityId"
+  "Isco4412SchemeEntry": "schemeEntryId",
+  "Isco4412ConceptNode": "conceptNodeId",
+  "Isco4412CrosswalkEdge": "crosswalkEdgeId",
+  "Isco4412Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "sort-mail-item-by-route": {
-    "objectType": "MailItem",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco4412SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "dispatch-robot-on-route": {
-    "objectType": "SortingRobot",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco4412ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "submit-proposal-to-governor": {
-    "objectType": "MailActorProposal",
-    "primaryKey": "entityId"
-  },
-  "approve-governor-gate": {
-    "objectType": "GovernorGate",
-    "primaryKey": "entityId"
-  },
-  "record-delivery-outcome": {
-    "objectType": "DeliveryRecord",
-    "primaryKey": "entityId"
-  },
-  "deactivate-delivery-route": {
-    "objectType": "DeliveryRoute",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco4412CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

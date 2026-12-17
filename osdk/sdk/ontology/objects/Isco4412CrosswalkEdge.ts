@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorGate } from './GovernorGate.js';
-import type { MailItem } from './MailItem.js';
+import type { Isco4412ConceptNode } from './Isco4412ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DeliveryRecord {
+export namespace Isco4412CrosswalkEdge {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApprovalRef'
-    | 'outcomeStatus'
-    | 'proofOfDeliverySignature'
-    | 'recordId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizingGate: $SingleLinkAccessor<GovernorGate>;
-    readonly coveredMailItems: MailItem.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco4412ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace DeliveryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace DeliveryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApprovalRef'
+     *   display name: 'MappingRelation'
      */
-    readonly governorApprovalRef: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutcomeStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outcomeStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProofOfDeliverySignature'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proofOfDeliverySignature: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly recordId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace DeliveryRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DeliveryRecord, DeliveryRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4412CrosswalkEdge, Isco4412CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeliveryRecord.Props = keyof DeliveryRecord.Props,
-  > = $Osdk.Instance<DeliveryRecord, OPTIONS, K>;
+    K extends keyof Isco4412CrosswalkEdge.Props = keyof Isco4412CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco4412CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeliveryRecord.Props = keyof DeliveryRecord.Props,
+    K extends keyof Isco4412CrosswalkEdge.Props = keyof Isco4412CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DeliveryRecord extends $ObjectTypeDefinition {
+export interface Isco4412CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DeliveryRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4412CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DeliveryRecord.ObjectSet;
-    props: DeliveryRecord.Props;
-    linksType: DeliveryRecord.Links;
-    strictProps: DeliveryRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'DeliveryRecord';
-    description: 'An immutable audit-ledger entry recording a completed or attempted delivery event.';
-    displayName: 'Delivery Record';
+    objectSet: Isco4412CrosswalkEdge.ObjectSet;
+    props: Isco4412CrosswalkEdge.Props;
+    linksType: Isco4412CrosswalkEdge.Links;
+    strictProps: Isco4412CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco4412CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-4412 concepts to external registries.';
+    displayName: 'ISCO-4412 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface DeliveryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizingGate: $ObjectMetadata.Link<GovernorGate, false>;
-      coveredMailItems: $ObjectMetadata.Link<MailItem, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco4412ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface DeliveryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface DeliveryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApprovalRef'
+       *   display name: 'MappingRelation'
        */
-      governorApprovalRef: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutcomeStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      outcomeStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProofOfDeliverySignature'
+       *   display name: 'RepositoryAnchorId'
        */
-      proofOfDeliverySignature: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'TargetConceptCode'
        */
-      recordId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface DeliveryRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DeliveryRecord';
+    rid: 'ri.Isco4412CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DeliveryRecord = {
+export const Isco4412CrosswalkEdge = {
   type: 'object',
-  apiName: 'DeliveryRecord',
+  apiName: 'Isco4412CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DeliveryRecord',
+    rid: 'ri.Isco4412CrosswalkEdge',
   },
-} satisfies DeliveryRecord & { internalDoNotUseMetadata: { rid: string } } as DeliveryRecord;
+} satisfies Isco4412CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco4412CrosswalkEdge;

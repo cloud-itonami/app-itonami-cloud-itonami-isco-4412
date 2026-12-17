@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeliveryRoute } from './DeliveryRoute.js';
-import type { DeliveryRecord } from './DeliveryRecord.js';
+import type { Isco4412SchemeEntry } from './Isco4412SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MailItem {
+export namespace Isco4412Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'destinationAddress'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'originPostOffice'
-    | 'receivedAt'
-    | 'serviceClass'
-    | 'trackingCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weightGrams';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedRoutes: DeliveryRoute.ObjectSet;
-    readonly deliveryRecords: $SingleLinkAccessor<DeliveryRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4412SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +52,9 @@ export namespace MailItem {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationAddress'
-     */
-    readonly destinationAddress: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,27 +70,39 @@ export namespace MailItem {
     /**
      *   property status: active
      *
-     *   display name: 'OriginPostOffice'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originPostOffice: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceivedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly receivedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ServiceClass'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly serviceClass: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrackingCode'
+     *   display name: 'RootCid'
      */
-    readonly trackingCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace MailItem {
     /**
      *   property status: active
      *
-     *   display name: 'WeightGrams'
+     *   display name: 'VerifiedAt'
      */
-    readonly weightGrams: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MailItem, MailItem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4412Receipt, Isco4412Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MailItem.Props = keyof MailItem.Props,
-  > = $Osdk.Instance<MailItem, OPTIONS, K>;
+    K extends keyof Isco4412Receipt.Props = keyof Isco4412Receipt.Props,
+  > = $Osdk.Instance<Isco4412Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MailItem.Props = keyof MailItem.Props,
+    K extends keyof Isco4412Receipt.Props = keyof Isco4412Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MailItem extends $ObjectTypeDefinition {
+export interface Isco4412Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MailItem';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4412Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MailItem.ObjectSet;
-    props: MailItem.Props;
-    linksType: MailItem.Links;
-    strictProps: MailItem.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MailItem';
-    description: 'A physical mail item tracked through sorting and delivery within the practice.';
-    displayName: 'Mail Item';
+    objectSet: Isco4412Receipt.ObjectSet;
+    props: Isco4412Receipt.Props;
+    linksType: Isco4412Receipt.Links;
+    strictProps: Isco4412Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4412Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4412.';
+    displayName: 'ISCO-4412 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface MailItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRoutes: $ObjectMetadata.Link<DeliveryRoute, true>;
-      deliveryRecords: $ObjectMetadata.Link<DeliveryRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco4412SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +187,9 @@ export interface MailItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationAddress'
-       */
-      destinationAddress: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,27 +205,39 @@ export interface MailItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginPostOffice'
+       *   display name: 'OntologyVerificationState'
        */
-      originPostOffice: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceivedAt'
+       *   display name: 'ReceiptId'
        */
-      receivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceClass'
+       *   display name: 'RepositoryAnchorId'
        */
-      serviceClass: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrackingCode'
+       *   display name: 'RootCid'
        */
-      trackingCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface MailItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WeightGrams'
+       *   display name: 'VerifiedAt'
        */
-      weightGrams: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MailItem';
+    rid: 'ri.Isco4412Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MailItem = {
+export const Isco4412Receipt = {
   type: 'object',
-  apiName: 'MailItem',
+  apiName: 'Isco4412Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MailItem',
+    rid: 'ri.Isco4412Receipt',
   },
-} satisfies MailItem & { internalDoNotUseMetadata: { rid: string } } as MailItem;
+} satisfies Isco4412Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4412Receipt;
